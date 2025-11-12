@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <style>
+            .play-song {
+  background-color: #1DB954;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.play-song:hover {
+  background-color: #1ED760;
+}
+
+.songs-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pritam-img {
+  width: 200px;
+  height: 200px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+        </style>
+    </head>
+    <body>
+        <div class="songs-card">
+            <img class="pritam-img" src="https://i.scdn.co/image/ab6761610000e5ebcb6926f44f620555ba444fca" alt="Pritam Image">
+            <span class="pritam-name">Pritam</span>
+            <p class="artist">Artist</p>
+            
+            <!-- Play button -->
+            <button class="play-song" id="play-song-btn">Play Song</button>
+            
+            <!-- Audio element (hidden initially) -->
+            <audio id="audio-player" style="display:none;" preload="auto">
+              <source id="audio-source" src="songsfolder/Mannimpu.mp3" type="audio/mpeg"> <!-- Replace with the actual song URL -->
+            </audio>
+          </div>
+           <script>
+            // Get elements
+            const playButton = document.getElementById('play-song-btn');
+            const audioPlayer = document.getElementById('audio-player');
+            const audioSource = document.getElementById('audio-source');
+
+// Set the source of the audio (can be changed dynamically)
+            audioSource.src = '[iSongs.info] 04 - NaaNaa Hyraanaa.mp3'; // Replace with actual song URL
+
+// Play or pause the song on button click
+playButton.addEventListener('click', function () {
+  if (audioPlayer.paused) {
+    audioPlayer.play(); // Play the song
+    playButton.textContent = 'Pause'; // Change button text to "Pause"
+  } else {
+    audioPlayer.pause(); // Pause the song
+    playButton.textContent = 'Play Song'; // Change button text back to "Play Song"
+  }
+});
+
+// Event listener for when the song ends (optional)
+audioPlayer.addEventListener('ended', function () {
+  playButton.textContent = 'Play Song'; // Reset button text to "Play Song" when song ends
+});
+
+  </script>          
+    </body>
+</html>

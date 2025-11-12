@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+  <title>Spotify - Web Player: Music for everyone</title>
+  <link rel="shortcut icon" type="spotify-icon" href="spotifyimages/spotify.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="sidebar.css">
+  <link rel="stylesheet" href="songs.css">
+  <link rel="stylesheet" href="footer.css">
+  <link rel="stylesheet" href="playbutton.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: black;
+      margin: 6px 20px 20px 20px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      height: 50px;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      padding: 0 10px;
+    }
+
+    .input-container {
+      position: relative;
+      flex: 1;
+    }
+
+    .browse-img {
+      position: absolute;
+      right: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 25px;
+      opacity: 0.5;
+      cursor: pointer;
+    }
+
+    .browse-img:hover {
+      opacity: 1;
+      transition: 0.30s;
+    }
+
+    .input-container::after {
+      content: "";
+      position: absolute;
+      right: 37px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1px;
+      height: 30px;
+      background-color: rgba(165, 165, 165, 0.5);
+    }
+
+    .input-class[type=text] {
+      background-image: url(spotifyimages/icons8-search-48.png);
+      background-size: 30px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      background-color: #1F1F1F;
+      background-position: 7px 9px;
+      background-repeat: no-repeat;
+      padding: 15.3px 236px 15.3px 44px;
+      color: white;
+      width: 100%;
+      margin: 0 10px;
+    }
+
+    .input-class[type=text] {
+      flex: 1;
+      margin: 0 10px;
+    }
+
+    .input-class[type=text]:hover {
+      background-color: #343434;
+      transition: 0.50s;
+      border: 1px solid #343434;
+    }
+
+    .white-spotify-logo {
+      width: 33px;
+      cursor: pointer;
+    }
+
+    .middle-section {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      justify-content: center;
+      margin-left: 130px;
+    }
+
+    .home-button {
+      background-color: #1F1F1F;
+      padding: 9px 10px 9px 11px;
+      margin-right: 8px;
+      border-radius: 32px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .home-button:hover {
+      padding: 10px 12px 10px 12px;
+      transition: 0.30s;
+    }
+
+    .spotify-home {
+      width: 26px;
+    }
+
+    .last-section {
+      display: flex;
+      align-items: center;
+    }
+
+    .signup-button {
+      font-family: Roboto, Arial;
+      font-weight: bold;
+      color: gray;
+      background-color: black;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .signup-button:hover {
+      color: white;
+      font-size: 17px;
+      transition: 0.30s;
+    }
+
+    .login-button {
+      border: none;
+      font-family: Roboto;
+      font-weight: bold;
+      padding: 15px 34px 15px 34px;
+      border-radius: 40px;
+      margin-left: 20px;
+      cursor: pointer;
+    }
+
+    .login-button:hover {
+      background-color: rgb(224, 221, 221);
+      padding: 16px 35px 15px 35px;
+      font-size: 15px;
+    }
+
+    .signup-button,
+    .login-button {
+      margin-left: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .middle-section {
+        margin-left: 0;
+        width: auto;
+      }
+
+      .input-class[type=text] {
+        width: 100%;
+        margin: 10px 0;
+      }
+
+      .last-section {
+        margin-left: 10px;
+        justify-content: flex-end;
+      }
+
+      .signup-button,
+      .login-button {
+        margin-left: 5px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .middle-section {
+        width: 100%;
+        margin-top: 10px;
+      }
+
+      .last-section {
+        width: 100%;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="header">
+    <div class="start-section">
+      <img class="white-spotify-logo" title="Spotify" src="spotifyimages/social.png">
+    </div>
+
+    <div class="middle-section">
+      <div class="spotify-home-container">
+        <button class="home-button" title="Home"><img class="spotify-home"
+            src="spotifyimages/icons8-home-100.png"></button>
+      </div>
+
+      <div class="search-text-container">
+        <div class="input-container">
+          <input class="input-class" type="text" name="search" placeholder="What do you want to play?">
+          <img class="browse-img" src="spotifyimages/browse_activity_20dp_E8EAED_FILL0_wght400_GRAD0_opsz20.png"
+            alt="Browse" title="Browse">
+        </div>
+        <div class="vertical-line-container"></div>
+
+      </div>
+    </div>
+
+    <div class="last-section">
+      <button class="signup-button">Sign up</button>
+      <button class="login-button">Log in</button>
+    </div>
+  </div>
+
+  <div class="sidebar-container">
+    <div class="first-section">
+      <div class="img-library">
+        <img class="collapse-img" src="spotifyimages/icons8-back-arrow-100.png">
+      </div>
+
+      <div class="library-text">
+        <p class="text-lib">Your Library</p>
+      </div>
+
+      <div class="plus-symbol">
+        <p class="plus">&plus;</p>
+      </div>
+    </div>
+
+    <div class="second-container">
+      <h4 class="h4-paragraph">Create your first playlist</h4>
+      <p class="paragraph">It's easy, we'll help you</p>
+      <button class="playlist-button">Create playlist</button>
+    </div>
+
+    <div class="third-container">
+      <h4 class="h4-paragraph">Let's find some podcasts to follow</h4>
+      <p class="paragraph">we'll keep you updated on new episodes</p>
+      <button class=" playlist-button">Browse podcasts</button>
+    </div>
+
+    <div class="formalities">
+      <div class="legal-01">
+        <p class="legal">Legal</p>
+      </div>
+
+      <div class="legal-02">
+        <p class="legal">Safety &#38; PrivacyCenter</p>
+      </div>
+
+      <div class="legal-03">
+        <p class="legal">Privacy Policy</p>
+      </div>
+
+      <div class="legal-04">
+        <p class="legal">Cookies</p>
+      </div>
+    </div>
+
+    <div class="formalities">
+      <div class="legal-01">
+        <p class="legal">About Ads</p>
+      </div>
+
+      <div class="legal-02">
+        <p class="legal">Accessibility</p>
+      </div>
+    </div>
+
+    <div class="special-cookies">
+      <div class="legal-02">
+        <p class="Cookies">Cookies</p>
+      </div>
+    </div>
+
+    <div class="eng-container">
+      <button class="english">English</button>
+      <img class="eng-img" src="spotifyimages/icons8-international-100.png">
+    </div>
+  </div>
+
+  <div class="main-container" style="color:white;">
+    <div class="heading">
+      <h2 class="popular-artists">Popular artists</h2>
+      <p class="showall">show all</p>
+    </div>
+
+    <div class="song-card-container">
+      <div class="songs-card">
+        <img class="pritam-img" src="https://i.scdn.co/image/ab6761610000e5ebcb6926f44f620555ba444fca">
+        <span class="pritam-name">Pritam</span>
+        <p class="artist">Artist</p>
+
+        <div class="btn-div">
+          <button class="play-button" data-audio="songsfolder/NaaNaa Hyraanaa.mp3"><img class="play-button-img"
+              src="spotifyimages/icons8-play-button-50.png">
+            <div class="tooltip">Play Pritam</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="songs-card">
+        <img class="pritam-img" src="https://i.scdn.co/image/ab6761610000e5ebbd6fbc7d0973cc33940781ad">
+        <span class="pritam-name">Sachin-Jigar</span>
+        <p class="artist">Artist</p>
+
+        <div class="btn-div">
+          <button class="play-button" data-audio="songsfolder\Tere Vaaste Zara Hatke Zara Bachke 128 Kbps.mp3"><img
+              class="play-button-img" src="spotifyimages/icons8-play-button-50.png"></button>
+        </div>
+      </div>
+
+      <div class="songs-card">
+        <img class="pritam-img"
+          src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da842c84a4a1a61d01c745a1221b ">
+        <span class="pritam-name">Arijit Singh</span>
+        <p class="artist">Artist</p>
+
+        <div class="btn-div">
+          <button class="play-button" data-audio="songs\Satranga - Animal 128 Kbps.mp3"><img class="play-button-img"
+              src="spotifyimages/icons8-play-button-50.png"></button>
+        </div>
+      </div>
+
+      <div class="songs-card">
+        <img class="pritam-img" src="https://i.scdn.co/image/ab6761610000e5ebb19af0ea736c6228d6eb539c">
+        <span class="pritam-name">A.R.Rahaman</span>
+        <p class="artist">Artist</p>
+
+        <div class="btn-div">
+          <button class="play-button" data-audio="songsfolder\Nee-Singam-Dhan-A-R-Rahman-Sid-Sriram.mp3"><img
+              class="play-button-img" src="spotifyimages/icons8-play-button-50.png"></button>
+        </div>
+      </div>
+
+      <div class="songs-card">
+        <img class="pritam-img" src="https://i.scdn.co/image/ab6761610000e5ebc3eae1d64408df9eb83d583f">
+        <span class="pritam-name">Karthik</span>
+        <p class="artist">Artist</p>
+
+        <div class="btn-div">
+          <button class="play-button" data-audio="songsfolder/Gango Renuka Thalli.mp3"><img
+              class="play-button-img" src="spotifyimages/icons8-play-button-50.png"></button>
+        </div>
+      </div>
+
+      <div class="songs-card">
+        <img class="pritam-img" src="https://thisis-images.spotifycdn.com/37i9dQZF1DZ06evO2GbnbB-default.jpg">
+        <span class="pritam-name">Anirudh Ravichander</span>
+        <p class="artist">Artist</p>
+
+        <div class="btn-div">
+          <button class="play-button" data-audio="songsfolder/Fear Song.mp3"><img
+              class="play-button-img" src="spotifyimages/icons8-play-button-50.png"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="second-heading">
+      <h2 class="popular-artists">Popular albums and singles</h2>
+      <p class="showall">show all</p>
+    </div>
+
+    <div class="second-song-card-container">
+      <div class="second-songs-card">
+        <img class="glory-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmAEJieoJpnxJPVwIx9S2uFBWxa3U0qww8eg&s">
+        <p class="glory-name">Deva Goes On Rage mode</p>
+        <p class="song-title">Ravi Basrur</p>
+
+        <div class="btn-div-01">
+          <button class="play-button" data-audio="songsfolder/Deva Goes On Rage Mode.mp3"><img class="play-button-img"
+              src="spotifyimages/icons8-play-button-50.png"></button>
+        </div>
+      </div>
+
+      <div class="second-songs-card">
+        <img class="glory-img" src="https://i.scdn.co/image/ab67616d0000b2735fb9ec91608a996202583525">
+        <p class="glory-name">Theme of Kalki</p>
+        <p class="song-title">Chandra Bose &middot; Kala Bhairava &middot; Gowtham Bharadwaj</p>
+
+        <div class="btn-div-01">
+          <button class="play-button"
+            data-audio="songsfolder/Theme of Kalki.mp3"><img
+              class="play-button-img" src="spotifyimages/icons8-play-button-50.png"></button>
+        </div>
+      </div>
+
+      <div class="second-songs-card">
+        <img class="glory-img" src="https://i.scdn.co/image/ab67616d0000b2732005f3053bf6df284f413252">
+        <p class="glory-name">Mannimpu</p>
+        <p class="song-title">Krishna Chaitanya</p>
+
+        <div class="btn-div-01">
+          <button class="play-button" data-audio="songsfolder\Mannimpu.mp3"><img
+              class="play-button-img" src="spotifyimages/icons8-play-button-50.png"></button>
+        </div>
+      </div>
+
+      <div class="second-songs-card">
+        <img class="glory-img" src="https://i.scdn.co/image/ab67616d0000b273cfc49d66056314508de8ce5f">
+        <p class="glory-name">The Karma Theme</p>
+        <p class="song-title">Anirudh Ravichandar, Swetha Mohan</p>
+
+        <div class="btn-div-01">
+          <button class="play-button" data-audio="songsfolder\The Karma Theme.mp3"><img class="play-button-img"
+              src="spotifyimages/icons8-play-button-50.png"></button>
+        </div>
+      </div>
+
+      <div class="second-songs-card">
+        <img class="glory-img" src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84586b3ed8b6e496a5953aa920">
+        <p class="glory-name">Ayudha Pooja</p>
+        <p class="song-title">Kala Bhairava, Anirudh Ravichandar, Ramajogayya Sastry</p>
+
+        <div class="btn-div-01">
+          <button class="play-button" data-audio="songsfolder/Ayudha Pooja.mp3"><img
+              class="play-button-img" src="spotifyimages/icons8-play-button-50.png"></button>
+        </div>
+      </div>
+
+      <div class="second-songs-card">
+        <img class="glory-img" src="https://i.scdn.co/image/ab67616d0000b273ea0f6bed63e6b9bc47c8bc97">
+        <p class="glory-name">Dum Masala</p>
+        <p class="song-title">Thaman S, Armaan Malik, Shree Mani</p>
+
+        <div class="btn-div-01">
+          <button class="play-button" data-audio="songsfolder\Dum Masala.mp3"><img class="play-button-img"
+              src="spotifyimages/icons8-play-button-50.png"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="second-heading">
+      <h2 class="popular-artists">Popular radio</h2>
+      <p class="showall">show all</p>
+    </div>
+
+    <div class="second-song-card-container">
+      <div class="second-songs-card">
+        <img class="glory-img"
+          src="https://pickasso.spotifycdn.com/image/ab67c0de0000deef/dt/v1/img/radio/artist/4YRxDV8wJFPHPTeXepOstw/en">
+        <p class="song-title">With Sachin-Jigar, Atif Aslam, Amit Trivedi...</p>
+
+        <div class="btn-div-01">
+          <button class="play-button" data-audio="songs/O Maahi - Dunki 128 Kbps.mp3"><img class="play-button-img"
+              src="spotifyimages/icons8-play-button-50.png"></button>
+        </div>
+      </div>
+
+      <div class="second-songs-card">
+        <img class="glory-img"
+          src="https://pickasso.spotifycdn.com/image/ab67c0de0000deef/dt/v1/img/radio/artist/4zCH9qm4R2DADamUHMCa6O/en">
+        <p class="glory-name">Anirudh Ravichander Radio</p>
+        <p class="song-title">By Spotify</p>
+
+        <div class="btn-div-01">
+          <button class="play-button" data-audio="songs/Hukum.mp3"><img class="play-button-img"
+              src="spotifyimages/icons8-play-button-50.png"></button>
+        </div>
+      </div>
+
+      <div class="second-songs-card">
+        <img class="glory-img"
+          src="https://pickasso.spotifycdn.com/image/ab67c0de0000deef/dt/v1/img/radio/artist/70B80Lwx2sxti0M1Ng9e8K/en">
+        <p class="song-title">With Anuradha Paudwal, Uttam Sing...</p>
+
+        <div class="btn-div-01">
+          <button class="play-button" data-audio="songs/Main Khiladi - Selfiee 128 Kbps.mp3"><img
+              class="play-button-img" src="spotifyimages/icons8-play-button-50.png"></button>
+        </div>
+      </div>
+
+      <div class="second-songs-card">
+        <img class="glory-img"
+          src="https://pickasso.spotifycdn.com/image/ab67c0de0000deef/dt/v1/img/radio/artist/4fEkbug6kZzzJ8eYX6Kbbp/en">
+        <p class="song-title">With Pritam, Mohit Chauhan, Armaaan..</p>
+
+        <div class="btn-div-01">
+          <button class="play-button" data-audio="songs/Zara Sa - Jannat 128 Kbps.mp3"><img class="play-button-img"
+              src="spotifyimages/icons8-play-button-50.png"></button>
+        </div>
+      </div>
+
+      <div class="second-songs-card">
+        <img class="glory-img"
+          src="https://pickasso.spotifycdn.com/image/ab67c0de0000deef/dt/v1/img/radio/artist/5sSzCxHtgL82pYDvx2QyEU/de">
+        <p class="glory-name">Devi Sri Prasad Radio</p>
+        <p class="song-title">By Spotify</p>
+
+        <div class="btn-div-01">
+          <button class="play-button" data-audio="songs/Boss Party.mp3"><img class="play-button-img"
+              src="spotifyimages/icons8-play-button-50.png"></button>
+        </div>
+      </div>
+
+      <div class="second-songs-card">
+        <img class="glory-img"
+          src="https://pickasso.spotifycdn.com/image/ab67c0de0000deef/dt/v1/img/radio/artist/0oOet2f43PA68X5RxKobEy/de">
+        <p class="song-title">With A.R.Rahman, Atif Aslam, Rahat Fateh A...</p>
+
+        <div class="btn-div-01">
+          <button class="play-button" data-audio="songs/Sooseki.mp3"><img class="play-button-img"
+              src="spotifyimages/icons8-play-button-50.png"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="second-heading">
+      <h2 class="popular-artists">Popular radio</h2>
+      <p class="showall">show all</p>
+    </div>
+
+    <div class="second-song-card-container">
+      <div class="second-songs-card">
+        <img class="glory-img"
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGLlBu6U1jfDUnXRCLefd3NBreENIgyowtcw&s">
+        <p class="song-title">Your daily update of the most played...</p>
+
+        <div class="btn-div-01">
+          <button class="play-button" data-audio="songs/Billie-Eilish-BIRDS-OF-A-FEATHER-(HipHopKit.com).mp3"><img
+              class="play-button-img" src="spotifyimages/icons8-play-button-50.png"></button>
+        </div>
+      </div>
+
+      <div class="second-songs-card">
+        <img class="glory-img"
+          src="https://charts-images.scdn.co/assets/locale_en/regional/weekly/region_us_default.jpg">
+        <p class="song-title">Your daily update of the most played...</p>
+
+        <div class="btn-div-01">
+          <button class="play-button" data-audio="songs/yung_kai_-blue@Pedoca.com.mp3"><img class="play-button-img"
+              src="spotifyimages/icons8-play-button-50.png"></button>
+        </div>
+      </div>
+
+      <div class="second-songs-card">
+        <img class="glory-img"
+          src="https://charts-images.scdn.co/assets/locale_en/regional/daily/region_global_default.jpg">
+        <p class="song-title">Your daily update of the most played...</p>
+
+        <div class="btn-div-01">
+          <button class="play-button" data-audio="songs/Stay(PagalNew.Com.Se).mp3"><img class="play-button-img"
+              src="spotifyimages/icons8-play-button-50.png"></button>
+        </div>
+      </div>
+
+      <div class="second-songs-card">
+        <img class="glory-img"
+          src="https://charts-images.scdn.co/assets/locale_en/regional/daily/region_us_default.jpg">
+        <p class="song-title">Your daily update of the most played...</p>
+
+        <div class="btn-div-01">
+          <button class="play-button" data-audio="songs/Glass Animals - Heat Waves (Official Video).mp3"><img
+              class="play-button-img" src="spotifyimages/icons8-play-button-50.png"></button>
+        </div>
+      </div>
+
+      <div class="second-songs-card">
+        <img class="glory-img"
+          src="https://charts-images.scdn.co/assets/locale_en/viral/daily/region_global_default.jpg">
+        <p class="song-title">Your daily update of the most viral tracks...</p>
+
+        <div class="btn-div-01">
+          <button class="play-button" data-audio="songs/Maroon 5 - Animals (Lyrics).mp3"><img class="play-button-img"
+              src="spotifyimages/icons8-play-button-50.png"></button>
+        </div>
+      </div>
+
+      <div class="second-songs-card">
+        <img class="glory-img" src="https://charts-images.scdn.co/assets/locale_en/viral/daily/region_us_default.jpg">
+        <p class="song-title">Your daily update of the most viral tracks...</p>
+
+        <div class="btn-div-01">
+          <button class="play-button" data-audio="songs/Ed Sheeran - Perfect (Lyrics).mp3"><img class="play-button-img"
+              src="spotifyimages/icons8-play-button-50.png"></button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="second-heading">
+        <h2 class="popular-artists">Popular playlists from editors</h2>
+        <p class="showall">show all</p>
+      </div>
+
+      <div class="third-song-card-container">
+        <div class="second-songs-card">
+          <img class="glory-img" src="https://i.scdn.co/image/ab67616d0000b273806c160566580d6335d1f16c">
+          <p class="song-title">Your daily update of the most played...</p>
+
+          <div class="btn-div-01">
+            <button class="play-button" data-audio="songsfolder/Hope.mp3"><img
+                class="play-button-img" src="spotifyimages/icons8-play-button-50.png"></button>
+          </div>
+        </div>
+
+        <div class="second-songs-card">
+          <img class="glory-img" src="https://i.scdn.co/image/ab67616d0000b273ba5db46f4b838ef6027e6f96">
+          <p class="song-title">Your daily update of the most played...</p>
+
+          <div class="btn-div-01">
+            <button class="play-button" data-audio="songs/Ellie Goulding - Love Me Like You Do (Lyrics).mp3"><img
+                class="play-button-img" src="spotifyimages/icons8-play-button-50.png"></button>
+          </div>
+        </div>
+
+        <div class="second-songs-card">
+          <img class="glory-img" src="https://i.scdn.co/image/ab67616d0000b273d304ba2d71de306812eebaf4">
+          <p class="song-title">Your daily update of the most played...</p>
+
+          <div class="btn-div-01">
+            <button class="play-button" data-audio="songs/One Direction - Night Changes (Lyrics).mp3"><img
+                class="play-button-img" src="spotifyimages/icons8-play-button-50.png"></button>
+          </div>
+        </div>
+
+        <div class="second-songs-card">
+          <img class="glory-img" src="https://i.scdn.co/image/ab67616d0000b273bf01fd0986a195d485922167">
+          <p class="song-title">Your daily update of the most played...</p>
+
+          <div class="btn-div-01">
+            <button class="play-button" data-audio="songs/Rosa Linn - SNAP (Lyrics).mp3"><img class="play-button-img"
+                src="spotifyimages/icons8-play-button-50.png"></button>
+          </div>
+        </div>
+
+        <div class="second-songs-card">
+          <img class="glory-img" src="https://i.scdn.co/image/ab67616d00001e028863bc11d2aa12b54f5aeb36">
+          <p class="song-title">Your daily update of the most viral tracks...</p>
+
+          <div class="btn-div-01">
+            <button class="play-button" data-audio="songs/blinding lingd.mp3"><img
+                class="play-button-img" src="spotifyimages/icons8-play-button-50.png"></button>
+          </div>
+        </div>
+
+        <div class="second-songs-card">
+          <img class="glory-img" src="https://i.scdn.co/image/ab67616d0000b2732d94d0f04e9a58d1654b760b">
+          <p class="song-title">Your daily update of the most viral tracks...</p>
+
+          <div class="btn-div-01">
+            <button class="play-button"
+              data-audio="songs/Until I Found You -Stephen Sanchez ft. Em Beihold (Lyric Video).mp3"><img
+                class="play-button-img" src="spotifyimages/icons8-play-button-50.png"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="total-container">
+        <div class="company-container">
+          <h4 class="company">Company</h4>
+          <p class="about">About</p>
+          <p class="jobs">Jobs</p>
+          <p class="record">For the Record</p>
+        </div>
+
+        <div class="company-container">
+          <h4 class="company">Communities</h4>
+          <p class="about">For Artists</p>
+          <p class="jobs">Developers</p>
+          <p class="record">Advertising</p>
+          <p class="record">Investors</p>
+          <p class="record">Vendors</p>
+        </div>
+
+        <div class="company-container">
+          <h4 class="company">Useful links</h4>
+          <p class="about">Support</p>
+          <p class="jobs">Free Mobile App</p>
+        </div>
+
+        <div class="spotifyplans-container">
+          <h4 class="company">Spotify Plans</h4>
+          <p class="about">Premium Individual</p>
+          <p class="jobs">Premium Duo</p>
+          <p class="record">Premium Family</p>
+          <p class="record">Premium Student</p>
+          <p class="record">Spotify Free</p>
+        </div>
+
+        <div class="instagram">
+          <img class="insta-logo" src="spotifyimages/icons8-instagram-100.png">
+        </div>
+
+        <div class="instagram">
+          <img class="twitter-logo" src="spotifyimages/icons8-twitter-100.png">
+        </div>
+
+        <div class="instagram">
+          <img class="facebook-logo" src="spotifyimages/icons8-facebook-100.png">
+        </div>
+      </div>
+
+      <p style="color: rgb(40, 40, 40); margin-bottom: 24px; margin-left: 35px">
+        _______________________________________________________________________________________________________________________________
+      </p>
+
+      <div style="display: flex; margin-left: 35px; margin-bottom: 80px; padding-top: 16px;">
+        <div>
+          <p style="font-family: Montserrat; color:#B3B3B3"> &#xA9;</p>
+        </div>
+        <div>
+          <p style="margin-left: 5px; font-family: Montserrat; font-size: 14px; color: #B3B3B3;">2025 Spotify AB</p>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="footer-container">
+      <div class="footer">
+        <p class="preview">Preview of Spotify</p>
+        <p class="info">Sign up to get unlimited songs and podcasts with occasional ads. No credit card needed.</p>
+      </div>
+
+      <button class="button-signup">Sign up free</button>
+
+    </div>
+  </div>
+
+  <script>
+    const playButtons = document.querySelectorAll('.play-button');
+    const stopButton = document.getElementById('stop-button');
+    const seekBar = document.getElementById('seek-bar');
+
+    const audioPlayer = new Audio();
+    let currentAudioSource = null;
+
+    playButtons.forEach(button => {
+      button.addEventListener('click', function () {
+        const audioSource = this.getAttribute('data-audio');
+
+        if (currentAudioSource !== audioSource) {
+          audioPlayer.src = audioSource;
+          audioPlayer.play();
+          currentAudioSource = audioSource;
+        } else {
+          if (audioPlayer.paused) {
+            audioPlayer.play();
+          } else {
+            audioPlayer.pause();
+          }
+        }
+      });
+    });
+
+    stopButton.addEventListener('click', function () {
+      audioPlayer.pause();
+      audioPlayer.currentTime = 0;
+      currentAudioSource = null;
+    });
+
+    audioPlayer.addEventListener('timeupdate', function () {
+      const progress = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+      seekBar.value = progress || 0;
+    });
+
+    seekBar.addEventListener('input', function () {
+      const seekTime = (this.value / 100) * audioPlayer.duration;
+      audioPlayer.currentTime = seekTime;
+    });
+
+    audioPlayer.addEventListener('ended', function () {
+      seekBar.value = 0;
+      currentAudioSource = null;
+    });
+  </script>
+</body>
+
+</html>
